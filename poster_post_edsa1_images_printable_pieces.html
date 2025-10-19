@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Post-EDSA Revolution 1 — Printable Pieces (Images Version)</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0284c7;
+      --paper: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+
+    .print-instructions {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .print-instructions h2 {
+      color: var(--ink);
+      margin-bottom: 15px;
+    }
+
+    .print-instructions ol {
+      margin-left: 20px;
+    }
+
+    .print-instructions li {
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    .poster-pieces {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .piece {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      page-break-inside: avoid;
+    }
+
+    /* Banner Piece */
+    .banner-piece {
+      grid-column: 1 / -1;
+      position: relative;
+      height: 200px;
+      background: #0ea5e9;
+      color: white;
+    }
+
+    .banner-piece img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .banner-piece::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.15));
+    }
+
+    .banner-piece h1 {
+      position: absolute;
+      left: 20px;
+      bottom: 15px;
+      margin: 0;
+      font-size: 36px;
+      text-shadow: 0 2px 10px rgba(0,0,0,.35);
+      z-index: 1;
+    }
+
+    .banner-piece .subtitle {
+      position: absolute;
+      left: 20px;
+      bottom: 50px;
+      margin: 0;
+      font-size: 18px;
+      z-index: 1;
+    }
+
+    /* President Cards */
+    .president-card {
+      min-height: 400px;
+    }
+
+    .hero {
+      position: relative;
+      height: 150px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    }
+
+    .president-headshot {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .label {
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .years {
+      color: var(--muted);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .contribution-images {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .contribution-image {
+      width: 100%;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .body {
+      padding: 15px;
+    }
+
+    .body ul {
+      margin: 0 0 0 1rem;
+      padding: 0;
+    }
+
+    .body li {
+      margin: 8px 0;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+      font-weight: 700;
+      font-size: 14px;
+      margin-left: 6px;
+    }
+
+    .icon {
+      height: 18px;
+      width: auto;
+      vertical-align: text-bottom;
+      margin-right: 4px;
+    }
+
+    .caption {
+      margin: 10px 15px;
+      color: var(--muted);
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    /* Impact Piece */
+    .impact-piece {
+      grid-column: 1 / -1;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .impact-header {
+      padding: 15px;
+      background: linear-gradient(90deg, #e0f2fe, #f0f9ff);
+      border-bottom: 1px solid #bae6fd;
+      font-weight: 800;
+      color: #0c4a6e;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .impact-body {
+      padding: 15px;
+    }
+
+    .impact-body ul {
+      margin: 0 0 0 1rem;
+      padding: 0;
+    }
+
+    .impact-body li {
+      margin: 10px 0;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    /* References Piece */
+    .refs-piece {
+      grid-column: 1 / -1;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .refs-header {
+      padding: 15px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .refs-body {
+      padding: 15px;
+    }
+
+    .refs-body ul {
+      margin: 0 0 0 1rem;
+    }
+
+    .refs-body li {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .refs-body a {
+      color: #0c4a6e;
+      text-decoration: none;
+    }
+
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .print-instructions {
+        display: none;
+      }
+
+      .poster-pieces {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .piece {
+        page-break-after: always;
+        border: 1px solid #ccc;
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .piece:last-child {
+        page-break-after: avoid;
+      }
+
+      .banner-piece {
+        grid-column: 1;
+        height: 3.5in;
+      }
+
+      .banner-piece h1 {
+        font-size: 24pt;
+      }
+
+      .banner-piece .subtitle {
+        font-size: 12pt;
+      }
+
+      .impact-piece {
+        grid-column: 1;
+      }
+
+      .refs-piece {
+        grid-column: 1;
+      }
+
+
+      .hero {
+        height: 1.5in;
+      }
+
+      .president-headshot {
+        width: 100px;
+        height: 100px;
+      }
+
+      .contribution-images {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+      }
+
+      .contribution-image {
+        height: 50px;
+      }
+
+      .body {
+        font-size: 12pt;
+      }
+
+      .impact-header {
+        font-size: 16pt;
+      }
+
+      .impact-body {
+        font-size: 12pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-instructions">
+    <h2>📋 Assembly Instructions</h2>
+    <ol>
+      <li><strong>Print all pieces</strong> on A4 paper (File → Print → All Pages)</li>
+      <li><strong>Cut along borders</strong> of each piece</li>
+      <li><strong>Arrange in order:</strong> Banner → Aquino → Ramos → Estrada → Impact → References</li>
+      <li><strong>Glue or tape</strong> pieces together on your illustration board</li>
+      <li><strong>Trim excess</strong> to fit your 1/4 illustration board</li>
+    </ol>
+    <button onclick="window.print()" style="background: #0284c7; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px;">
+      🖨️ Print to PDF
+    </button>
+  </div>
+
+  <div class="poster-pieces">
+    <!-- Banner Piece -->
+    <div class="piece banner-piece">
+      <img src="images/Rene_Saguisag_for_People_Power.png" alt="Philippine People Power Revolution crowd" />
+      <p class="subtitle">Corazon C. Aquino (1986–1992) • Fidel V. Ramos (1992–1998) • Joseph E. Estrada (1998–2001)</p>
+      <h1>Post‑EDSA Revolution 1 — S&amp;T Highlights</h1>
+    </div>
+
+    <!-- Aquino Piece -->
+    <div class="piece president-card">
+      <div class="hero">
+        <img src="images/Corazon_Aquino_1986.jpg" alt="Corazon Aquino headshot" class="president-headshot" />
+        <div class="hero-content">
+          <span class="label">Corazon C. Aquino</span>
+          <span class="years">1986–1992</span>
+        </div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>🏛️ Reorganized <strong>DOST</strong> (1987); Science &amp; Technology Master Plan.</li>
+          <li>🧪 Revived <strong>Balik Scientist</strong> incentives for returning researchers.</li>
+          <li>🎓 Free Public Secondary Education (1988) → larger STEM pipeline.</li>
+          <li>💻 Early gov't/school computerization; <img class="icon" src="images/Philippine_Atmospheric,_Geophysical_and_Astronomical_Services_Administration_(PAGASA)_logo.png" alt="PAGASA" /> PAGASA disaster‑tech planning.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Ramos Piece -->
+    <div class="piece president-card">
+      <div class="hero">
+        <img src="images/Fidel_Valdez_Ramos_Official_Photo_as_President_of_the_Philippines_(1995).jpg" alt="Fidel V. Ramos headshot" class="president-headshot" />
+        <div class="hero-content">
+          <span class="label">Fidel V. Ramos</span>
+          <span class="years">1992–1998</span>
+        </div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>⚡ Ended power crisis; IPPs stabilized electricity for industry/R&amp;D.</li>
+          <li>📞 Telecom liberalization <span class="badge">RA 7925 · 1995</span> opened the market.</li>
+          <li>🌐 Commercial internet (PhilNet, gateways); rise of IT parks.</li>
+          <li>✅ Quality/productivity push; agri‑fisheries modernization with postharvest tech.</li>
+        </ul>
+      </div>
+      <p class="caption">Key basis: <em>RA 7925 (1995)</em> Public Telecommunications Policy Act; PhilNet ushered commercial internet connectivity.</p>
+    </div>
+
+    <!-- Estrada Piece -->
+    <div class="piece president-card">
+      <div class="hero">
+        <img src="images/Josephestradapentagon.jpg" alt="Joseph Estrada headshot" class="president-headshot" />
+        <div class="hero-content">
+          <span class="label">Joseph E. Estrada</span>
+          <span class="years">1998–2001</span>
+        </div>
+      </div>
+      <div class="body">
+        <ul>
+          <li>🛒 <strong>Electronic Commerce Act</strong> <span class="badge">RA 8792 · 2000</span>.</li>
+          <li>🧩 Y2K remediation strengthened government IT systems.</li>
+          <li>🌬️ <strong>Clean Air Act</strong> <span class="badge">RA 8749 · 1999</span> set emissions standards.</li>
+          <li>🗺️ IT &amp; E‑Commerce Council coordinated national ICT policy. <img class="icon" src="images/DOST_seal.svg.png" alt="DOST" /></li>
+        </ul>
+      </div>
+      <p class="caption">Key basis: <em>RA 8792 (2000)</em> Electronic Commerce Act; <em>RA 8749 (1999)</em> Clean Air Act.</p>
+    </div>
+
+    <!-- Impact Piece -->
+    <div class="piece impact-piece">
+      <div class="impact-header">Why this mattered</div>
+      <div class="impact-body">
+        <ul>
+          <li>🏗️ Stronger S&amp;T governance (DOST) and research funding.</li>
+          <li>⚙️ Reliable power + open telecoms → nationwide ICT adoption.</li>
+          <li>💼 Internet access + e‑commerce law → digital government &amp; business.</li>
+          <li>🛰️ Disaster and environmental tech improved public safety.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- References Piece -->
+    <div class="piece refs-piece">
+      <div class="refs-header">References</div>
+      <div class="refs-body">
+        <ul>
+          <li>EO 128 (1987) — Reorganizing NSTA into DOST: <a href="https://lawphil.net/executive/execord/eo1987/eo_128_1987.html">lawphil.net/executive/execord/eo1987/eo_128_1987.html</a></li>
+          <li>RA 7925 (1995) — Public Telecommunications Policy Act: <a href="https://lawphil.net/statutes/repacts/ra1995/ra_7925_1995.html">lawphil.net/statutes/repacts/ra1995/ra_7925_1995.html</a></li>
+          <li>RA 8749 (1999) — Philippine Clean Air Act: <a href="https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html">lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html</a></li>
+          <li>RA 8792 (2000) — Electronic Commerce Act: <a href="https://lawphil.net/statutes/repacts/ra2000/ra_8792_2000.html">lawphil.net/statutes/repacts/ra2000/ra_8792_2000.html</a></li>
+          <li>DOST Balik Scientist Program: <a href="https://bsp.dost.gov.ph/">bsp.dost.gov.ph</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

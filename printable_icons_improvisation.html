@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Printable Icons for Post-EDSA Revolution 1 Presentation</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0284c7;
+      --paper: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: #f0f0f0;
+      padding: 20px;
+      color: var(--ink);
+    }
+
+    .header {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .header p {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .instructions {
+      background: #e0f2fe;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border-left: 4px solid var(--brand);
+    }
+
+    .instructions h3 {
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .instructions ul {
+      margin-left: 20px;
+    }
+
+    .instructions li {
+      margin: 5px 0;
+      color: var(--muted);
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .icon-category {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      page-break-inside: avoid;
+    }
+
+    .category-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-align: center;
+      color: var(--ink);
+      border-bottom: 2px solid var(--brand);
+      padding-bottom: 8px;
+    }
+
+    .icon-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .icon-emoji {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .icon-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .law-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .law-badge {
+      background: #e0f2fe;
+      color: #075985;
+      border: 2px solid #bae6fd;
+      border-radius: 20px;
+      padding: 12px 16px;
+      font-weight: bold;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .president-avatars {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+    }
+
+    .president-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      min-width: 100px;
+    }
+
+    .president-emoji {
+      font-size: 56px;
+      margin-bottom: 8px;
+    }
+
+    .president-name {
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .president-years {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .timeline-icons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    .timeline-emoji {
+      font-size: 36px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-year {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--ink);
+    }
+
+    .timeline-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .impact-icons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .impact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .impact-emoji {
+      font-size: 36px;
+    }
+
+    .impact-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white;
+        padding: 10px;
+      }
+
+      .header {
+        margin-bottom: 10px;
+        padding: 15px;
+      }
+
+      .instructions {
+        display: none;
+      }
+
+      .icons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .icon-category {
+        page-break-inside: avoid;
+        padding: 15px;
+        margin-bottom: 10px;
+      }
+
+      .icon-item {
+        min-width: 70px;
+        padding: 8px;
+      }
+
+      .icon-emoji {
+        font-size: 40px;
+      }
+
+      .icon-label {
+        font-size: 12px;
+      }
+
+      .law-badge {
+        font-size: 14px;
+        padding: 10px 14px;
+      }
+
+      .president-avatar {
+        min-width: 100px;
+        padding: 10px;
+      }
+
+      .president-emoji {
+        font-size: 48px;
+      }
+
+      .president-name {
+        font-size: 12px;
+      }
+
+      .president-years {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🖼️ Printable Icons for Post-EDSA Revolution 1</h1>
+    <p>Cut out these icons for improvisation during your gallery walk presentation</p>
+    <button onclick="window.print()" style="background: #0284c7; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;">
+      🖨️ Print to PDF
+    </button>
+  </div>
+
+  <div class="instructions">
+    <h3>📋 How to Use These Icons:</h3>
+    <ul>
+      <li><strong>Print on cardstock</strong> for durability</li>
+      <li><strong>Cut along borders</strong> of each icon</li>
+      <li><strong>Use during presentation</strong> to point to specific achievements</li>
+      <li><strong>Stick with tape</strong> or hold up during discussion</li>
+      <li><strong>Great for Q&A</strong> and interactive elements</li>
+    </ul>
+  </div>
+
+  <div class="icons-grid">
+    <!-- President Avatars -->
+    <div class="icon-category">
+      <div class="category-title">👥 Presidents</div>
+      <div class="president-avatars">
+        <div class="president-avatar">
+          <div class="president-emoji">👩‍💼</div>
+          <div class="president-name">Corazon Aquino</div>
+          <div class="president-years">1986-1992</div>
+        </div>
+        <div class="president-avatar">
+          <div class="president-emoji">👨‍💼</div>
+          <div class="president-name">Fidel Ramos</div>
+          <div class="president-years">1992-1998</div>
+        </div>
+        <div class="president-avatar">
+          <div class="president-emoji">👨‍💼</div>
+          <div class="president-name">Joseph Estrada</div>
+          <div class="president-years">1998-2001</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S&T Achievements -->
+    <div class="icon-category">
+      <div class="category-title">🔬 Science & Technology</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">🏛️</div>
+          <div class="icon-label">DOST Reorganization</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🧪</div>
+          <div class="icon-label">Balik Scientist</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🎓</div>
+          <div class="icon-label">Free Education</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">💻</div>
+          <div class="icon-label">Computerization</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🌦️</div>
+          <div class="icon-label">PAGASA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infrastructure -->
+    <div class="icon-category">
+      <div class="category-title">⚡ Infrastructure</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">⚡</div>
+          <div class="icon-label">Power Crisis</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">📞</div>
+          <div class="icon-label">Telecom</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🌐</div>
+          <div class="icon-label">Internet</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🏢</div>
+          <div class="icon-label">IT Parks</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">✅</div>
+          <div class="icon-label">Quality</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Digital Revolution -->
+    <div class="icon-category">
+      <div class="category-title">💻 Digital Revolution</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">🛒</div>
+          <div class="icon-label">E-Commerce</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🧩</div>
+          <div class="icon-label">Y2K Fix</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🌬️</div>
+          <div class="icon-label">Clean Air</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🗺️</div>
+          <div class="icon-label">ICT Council</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">📱</div>
+          <div class="icon-label">Digital Gov</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Law Badges -->
+    <div class="icon-category">
+      <div class="category-title">📜 Key Laws</div>
+      <div class="law-badges">
+        <div class="law-badge">EO 128 (1987)<br/>DOST Reorganization</div>
+        <div class="law-badge">RA 6655 (1988)<br/>Free Secondary Education</div>
+        <div class="law-badge">RA 7925 (1995)<br/>Telecom Policy</div>
+        <div class="law-badge">RA 8749 (1999)<br/>Clean Air Act</div>
+        <div class="law-badge">RA 8792 (2000)<br/>E-Commerce Act</div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="icon-category">
+      <div class="category-title">📅 Timeline</div>
+      <div class="timeline-icons">
+        <div class="timeline-item">
+          <div class="timeline-emoji">🏛️</div>
+          <div class="timeline-year">1986-1992</div>
+          <div class="timeline-label">Rebuilding</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-emoji">⚡</div>
+          <div class="timeline-year">1992-1998</div>
+          <div class="timeline-label">Power & Internet</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-emoji">💻</div>
+          <div class="timeline-year">1998-2001</div>
+          <div class="timeline-label">Digital Laws</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact -->
+    <div class="icon-category">
+      <div class="category-title">🎯 Impact</div>
+      <div class="impact-icons">
+        <div class="impact-item">
+          <div class="impact-emoji">🏗️</div>
+          <div class="impact-text">Stronger S&T Governance</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-emoji">⚙️</div>
+          <div class="impact-text">Reliable Power & Telecoms</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-emoji">💼</div>
+          <div class="impact-text">Digital Government & Business</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-emoji">🛰️</div>
+          <div class="impact-text">Better Public Safety</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Elements -->
+    <div class="icon-category">
+      <div class="category-title">🎮 Interactive</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">❓</div>
+          <div class="icon-label">Questions</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">💭</div>
+          <div class="icon-label">Discussion</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">👥</div>
+          <div class="icon-label">Group Work</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">📝</div>
+          <div class="icon-label">Notes</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">⭐</div>
+          <div class="icon-label">Key Point</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Economic Impact -->
+    <div class="icon-category">
+      <div class="category-title">💰 Economic Impact</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">📈</div>
+          <div class="icon-label">Growth</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🏭</div>
+          <div class="icon-label">Industry</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">💼</div>
+          <div class="icon-label">Business</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🌾</div>
+          <div class="icon-label">Agriculture</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🏢</div>
+          <div class="icon-label">Exports</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technology Milestones -->
+    <div class="icon-category">
+      <div class="category-title">🚀 Technology Milestones</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">🖥️</div>
+          <div class="icon-label">Computers</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">📡</div>
+          <div class="icon-label">Satellites</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🔬</div>
+          <div class="icon-label">Research</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🧬</div>
+          <div class="icon-label">Biotech</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">⚗️</div>
+          <div class="icon-label">Chemistry</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education & Training -->
+    <div class="icon-category">
+      <div class="category-title">🎓 Education & Training</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">🏫</div>
+          <div class="icon-label">Schools</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🎓</div>
+          <div class="icon-label">Graduates</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">👨‍🏫</div>
+          <div class="icon-label">Teachers</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">📚</div>
+          <div class="icon-label">Curriculum</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🔬</div>
+          <div class="icon-label">STEM</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- International Relations -->
+    <div class="icon-category">
+      <div class="category-title">🌍 International Relations</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">🤝</div>
+          <div class="icon-label">Partnerships</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">✈️</div>
+          <div class="icon-label">Exchange</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🌏</div>
+          <div class="icon-label">ASEAN</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🏛️</div>
+          <div class="icon-label">UN</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">💱</div>
+          <div class="icon-label">Trade</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenges & Solutions -->
+    <div class="icon-category">
+      <div class="category-title">⚠️ Challenges & Solutions</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">⚡</div>
+          <div class="icon-label">Power Crisis</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🌪️</div>
+          <div class="icon-label">Disasters</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">💸</div>
+          <div class="icon-label">Budget</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">👥</div>
+          <div class="icon-label">Brain Drain</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🔧</div>
+          <div class="icon-label">Solutions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Future Vision -->
+    <div class="icon-category">
+      <div class="category-title">🔮 Future Vision</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">🚀</div>
+          <div class="icon-label">Innovation</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🤖</div>
+          <div class="icon-label">AI</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🌱</div>
+          <div class="icon-label">Sustainability</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🌐</div>
+          <div class="icon-label">Digital</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">⭐</div>
+          <div class="icon-label">Excellence</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Presentation Tools -->
+    <div class="icon-category">
+      <div class="category-title">🎤 Presentation Tools</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">👆</div>
+          <div class="icon-label">Point</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">👀</div>
+          <div class="icon-label">Look Here</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">✋</div>
+          <div class="icon-label">Stop</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">👏</div>
+          <div class="icon-label">Clap</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">👍</div>
+          <div class="icon-label">Good</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics & Data -->
+    <div class="icon-category">
+      <div class="category-title">📊 Statistics & Data</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">📈</div>
+          <div class="icon-label">Growth</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">📉</div>
+          <div class="icon-label">Decline</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">📊</div>
+          <div class="icon-label">Charts</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🔢</div>
+          <div class="icon-label">Numbers</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">📋</div>
+          <div class="icon-label">Data</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emotions & Reactions -->
+    <div class="icon-category">
+      <div class="category-title">😊 Emotions & Reactions</div>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon-emoji">😊</div>
+          <div class="icon-label">Happy</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">😮</div>
+          <div class="icon-label">Surprised</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🤔</div>
+          <div class="icon-label">Thinking</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">😤</div>
+          <div class="icon-label">Challenging</div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-emoji">🎉</div>
+          <div class="icon-label">Success</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
